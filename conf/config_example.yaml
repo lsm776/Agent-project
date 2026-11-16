@@ -38,6 +38,6 @@ embedding:
 #  index_name: data_agent
 
 llm:
-  model_name: deepseek-flash
-  api_key: "sk-"
-  base_url: "https://api.deepseek.com"
+  model_name: ”模型“
+  api_key: "请填写你的apikey"
+  base_url: ""
