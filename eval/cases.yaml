@@ -1,0 +1,95 @@
+# 问数评测集：表/字段/指标均来自 conf/meta_config.yaml
+# expected_tables: 期望 SQL 涉及的表
+# expected_sql_keywords: 期望 SQL 中应出现的要点（人工核对参考，脚本只做包含检查提示）
+# type: 单表聚合 / 多表join / 时间过滤 / 分组排序 / 枚举值过滤 / 指标口径
+cases:
+  - id: 1
+    question: 统计所有订单的销售总额
+    expected_tables: [fact_order]
+    expected_sql_keywords: [SUM, order_amount]
+    type: 单表聚合
+  - id: 2
+    question: 统计订单总数量
+    expected_tables: [fact_order]
+    expected_sql_keywords: [COUNT]
+    type: 单表聚合
+  - id: 3
+    question: 统计商品总销量
+    expected_tables: [fact_order]
+    expected_sql_keywords: [SUM, order_quantity]
+    type: 单表聚合
+  - id: 4
+    question: 统计华北地区的销售总额
+    expected_tables: [fact_order, dim_region]
+    expected_sql_keywords: [SUM, order_amount, region_name, 华北]
+    type: 枚举值过滤
+  - id: 5
+    question: 统计华东地区省份的销售额
+    expected_tables: [fact_order, dim_region]
+    expected_sql_keywords: [province, region_name, 华东, GROUP BY]
+    type: 枚举值过滤
+  - id: 6
+    question: 按地区统计销售总额并从高到低排序
+    expected_tables: [fact_order, dim_region]
+    expected_sql_keywords: [region_name, GROUP BY, ORDER BY, DESC]
+    type: 分组排序
+  - id: 7
+    question: 销售额最高的省份是哪个
+    expected_tables: [fact_order, dim_region]
+    expected_sql_keywords: [province, GROUP BY, ORDER BY, LIMIT]
+    type: 分组排序
+  - id: 8
+    question: 按商品品类统计销量
+    expected_tables: [fact_order, dim_product]
+    expected_sql_keywords: [category, order_quantity, GROUP BY]
+    type: 多表join
+  - id: 9
+    question: 统计每个品牌的销售总额
+    expected_tables: [fact_order, dim_product]
+    expected_sql_keywords: [brand, order_amount, GROUP BY]
+    type: 多表join
+  - id: 10
+    question: 销量前五的商品有哪些
+    expected_tables: [fact_order, dim_product]
+    expected_sql_keywords: [product_name, GROUP BY, ORDER BY, LIMIT]
+    type: 分组排序
+  - id: 11
+    question: 按会员等级统计订单数量
+    expected_tables: [fact_order, dim_customer]
+    expected_sql_keywords: [member_level, COUNT, GROUP BY]
+    type: 多表join
+  - id: 12
+    question: 统计男女客户各自的消费总额
+    expected_tables: [fact_order, dim_customer]
+    expected_sql_keywords: [gender, order_amount, GROUP BY]
+    type: 多表join
+  - id: 13
+    question: 消费总额最高的客户是谁
+    expected_tables: [fact_order, dim_customer]
+    expected_sql_keywords: [customer_name, GROUP BY, ORDER BY, LIMIT]
+    type: 分组排序
+  - id: 14
+    question: 统计2025年的销售总额
+    expected_tables: [fact_order, dim_date]
+    expected_sql_keywords: [year, 2025, SUM, order_amount]
+    type: 时间过滤
+  - id: 15
+    question: 按季度统计销售额
+    expected_tables: [fact_order, dim_date]
+    expected_sql_keywords: [quarter, GROUP BY]
+    type: 时间过滤
+  - id: 16
+    question: 统计2025年第一季度的订单数量
+    expected_tables: [fact_order, dim_date]
+    expected_sql_keywords: [year, quarter, COUNT]
+    type: 时间过滤
+  - id: 17
+    question: 按月份统计2025年的销售额趋势
+    expected_tables: [fact_order, dim_date]
+    expected_sql_keywords: [month, year, GROUP BY, ORDER BY]
+    type: 时间过滤
+  - id: 18
+    question: 统计各地区的平均订单金额
+    expected_tables: [fact_order, dim_region]
+    expected_sql_keywords: [region_name, AVG, order_amount, GROUP BY]
+    type: 指标口径

@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+langgraph
+langchain
+langchain-core
+langchain-openai
+qdrant-client
+sqlalchemy
+asyncmy
+pydantic
+omegaconf
+pyyaml
+loguru
+jieba
+sqlglot

@@ -1,0 +1,45 @@
+logging:
+  file:
+    enable: true
+    level: INFO
+    path: logs
+    rotation: "10 MB"
+    retention: "7 days"
+  console:
+    enable: true
+    level: INFO
+
+db_meta:
+  host: localhost
+  port: 3306
+  user: your_user
+  password: your_password
+  database: meta
+
+db_dw:
+  host: localhost
+  port: 3306
+  user: your_user
+  password: your_password
+  database: dw
+
+qdrant:
+  host: localhost
+  port: 6333
+  embedding_size: 1024
+
+embedding:
+  api_key: your_api_key
+  base_url: "https://api.siliconflow.cn/v1"
+  model: "BAAI/bge-large-zh-v1.5"
+
+llm:
+  model_name: your_model_name
+  api_key: your_api_key
+  base_url: ""
+
+# 问数结果精确缓存（可选，不写则用默认值：开启 / 600秒 / 最多256条）
+cache:
+  enable: true
+  ttl_seconds: 600
+  max_entries: 256
